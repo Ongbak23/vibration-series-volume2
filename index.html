@@ -1,0 +1,2391 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="nocturne">
+  <title>Applied Vibratory Power and Zero Point Activation — Interactive Guide</title>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/scrollama@3.2.0/build/scrollama.min.js"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* 1. Nocturne style tokens */
+      --background: #0a101d;
+      --surface-container-low: #0e1626;
+      --surface-container: #111b2e;
+      --surface-container-high: #17243c;
+
+      --on-surface: #f2ece1;
+      --on-surface-variant: #9ba8bf;
+
+      --outline: #384d73;
+      --outline-variant: #21304d;
+
+      --primary: #dfaa5b;
+      --on-primary: #0a101d;
+      --primary-container: #2b261c;
+      --on-primary-container: #f5dcb0;
+      --secondary: #687a99;
+      --tertiary: #7cc4e8;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      --data-1: #dfaa5b;
+      --data-2: #7cc4e8;
+      --data-3: #52d19c;
+      --data-4: #e07a5f;
+      --data-context: #4a5d80;
+
+      --font-headline: 'EB Garamond', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.05);
+      --brass-glow: radial-gradient(circle at 88% 12%, rgba(223, 170, 91, 0.08), transparent 45%);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.06em;
+      --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+      --mint-tint: color-mix(in srgb, var(--data-3) 12%, transparent);
+      --coral-tint: color-mix(in srgb, var(--data-4) 14%, transparent);
+      --sky-border: color-mix(in srgb, var(--tertiary) 35%, transparent);
+      --brass-border: color-mix(in srgb, var(--primary) 35%, transparent);
+      --mint-border: color-mix(in srgb, var(--data-3) 35%, transparent);
+      --coral-border: color-mix(in srgb, var(--data-4) 35%, transparent);
+
+      /* 2. Shared foundation tokens */
+      --positive: #52d19c;
+      --warning: #dfaa5b;
+      --focus: #dfaa5b;
+
+      --display-size: clamp(2.65rem, 1.5rem + 4.2vw, 4.75rem);
+      --headline-size: clamp(1.875rem, 1.25rem + 2.2vw, 2.75rem);
+      --subhead-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.15rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-medium: 320ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 var(--space-lg);
+      overflow-x: clip;
+    }
+    .wrap * { min-width: 0; }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    p {
+      margin: 0;
+      max-width: 65ch;
+      color: var(--on-surface);
+    }
+
+    .deck-brass {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      display: block;
+    }
+    .coord-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+    .muted-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: 1px solid var(--sky-border);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
+    .badge-brass {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border-color: var(--brass-border);
+    }
+    .badge-mint {
+      background: var(--mint-tint);
+      color: var(--data-3);
+      border-color: var(--mint-border);
+    }
+    .badge-coral {
+      background: var(--coral-tint);
+      color: var(--data-4);
+      border-color: var(--coral-border);
+    }
+
+    /* Midnight panel treatment */
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .panel-low {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .observation-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-family: var(--font-label);
+      color: var(--on-surface);
+    }
+
+    /* Hero Header */
+    .hero-header {
+      background-color: var(--background);
+      background-image: var(--brass-glow);
+      border-bottom: var(--hairline);
+      padding: var(--space-2xl) 0 var(--space-xl);
+    }
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .hero-title {
+      font-size: var(--display-size);
+      line-height: 1.06;
+      max-width: 18ch;
+      margin-bottom: var(--space-md);
+    }
+    .hero-title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: end;
+      margin-top: var(--space-lg);
+    }
+    .hero-lede {
+      color: var(--on-surface-variant);
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      line-height: 1.6;
+    }
+    .hero-quote {
+      border-left: 2px solid var(--primary);
+      padding-left: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .hero-quote blockquote {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: var(--subhead-size);
+      line-height: 1.35;
+      color: var(--on-surface);
+    }
+
+    /* Arc navigation strip */
+    .arc-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-xl);
+    }
+    .arc-link {
+      display: grid;
+      gap: var(--space-xs);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      text-decoration: none;
+      color: var(--on-surface);
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+      min-height: 44px;
+    }
+    .arc-link:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .arc-link .arc-title {
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      line-height: 1.3;
+    }
+    .arc-link .arc-range {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Section framing */
+    .section-block {
+      padding: var(--space-2xl) 0;
+      border-bottom: var(--hairline);
+    }
+    .section-head {
+      display: grid;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-xl);
+      max-width: 72ch;
+    }
+    .section-head h2 {
+      font-size: var(--headline-size);
+      line-height: 1.12;
+    }
+    .section-head p {
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* ══ PIN CORE (sticky scroller) ══════════════════════════════════════════ */
+    .scrolly {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .scrolly-graphic {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: grid;
+      place-items: center;
+      margin: 0;
+      padding: var(--space-lg) 0;
+    }
+    .steps { padding: 14vh 0 24vh; }
+    .step {
+      min-height: 76vh;
+      display: grid;
+      align-content: center;
+    }
+    /* ══ end PIN CORE ════════════════════════════════════════════════════════ */
+
+    .observatory-frame {
+      width: 100%;
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .observatory-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .observatory-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      min-height: 360px;
+      display: grid;
+      place-items: center;
+    }
+    .observatory-svg {
+      width: 100%;
+      max-width: 520px;
+      height: auto;
+      display: block;
+    }
+    .observatory-readout {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+      border-top: var(--hairline);
+      padding-top: var(--space-sm);
+    }
+    .readout-cell {
+      display: grid;
+      gap: 2px;
+    }
+    .readout-val {
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* SVG state animations */
+    .svg-layer {
+      opacity: 0.14;
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+      transform-origin: 260px 210px;
+    }
+    .svg-layer.is-on {
+      opacity: 1;
+    }
+    .svg-layer.is-subtle {
+      opacity: 0.36;
+    }
+    .svg-pulse-ring {
+      transition: r var(--dur-long) var(--ease-out), stroke var(--dur-long) var(--ease-out), stroke-width var(--dur-long) var(--ease-out), opacity var(--dur-long) var(--ease-out);
+    }
+
+    .step-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      opacity: 0.48;
+      transform: translateY(6px);
+      transition: opacity var(--dur-medium) var(--ease-out), transform var(--dur-medium) var(--ease-out), background-color var(--dur-medium) var(--ease-out), border-color var(--dur-medium) var(--ease-out);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .step.is-active .step-card {
+      opacity: 1;
+      transform: none;
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .step-card h3 {
+      font-size: clamp(1.45rem, 1.2rem + 1vw, 1.85rem);
+      line-height: 1.18;
+    }
+    .step-card p {
+      color: var(--on-surface-variant);
+      font-size: 0.98rem;
+    }
+    .step-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-xs);
+    }
+
+    /* Interactive Simulator Section */
+    .sim-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .sim-canvas-wrap {
+      position: relative;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      min-height: 360px;
+      overflow: hidden;
+    }
+    #waveCanvas {
+      width: 100%;
+      height: 360px;
+      display: block;
+    }
+    .sim-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .metric-tile {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      gap: 2px;
+    }
+    .metric-num {
+      font-family: var(--font-headline);
+      font-size: 1.45rem;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.15;
+    }
+    .metric-note {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--tertiary);
+    }
+
+    .controls-stack {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .control-group {
+      display: grid;
+      gap: 6px;
+    }
+    .control-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .control-header label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface);
+    }
+    .control-val {
+      font-family: var(--font-label);
+      font-size: 0.82rem;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+      height: 24px;
+      margin: 0;
+      background: transparent;
+    }
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Buttons */
+    .btn {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      border: var(--hairline-strong);
+      background: transparent;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+    .btn:active {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--on-primary-container);
+      color: var(--on-primary);
+      border-color: var(--on-primary-container);
+    }
+    .btn.is-selected {
+      background: var(--brass-tint);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .sim-diagnosis {
+      border-left: 2px solid var(--tertiary);
+      padding-left: var(--space-md);
+      margin-top: var(--space-sm);
+      display: grid;
+      gap: 4px;
+    }
+    .sim-diagnosis p {
+      font-size: 0.94rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Comparative Matrix & Domain Strip */
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container);
+    }
+    table.atlas-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      min-width: 720px;
+    }
+    .atlas-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      padding: var(--space-md);
+      border-bottom: var(--hairline-strong);
+      background: var(--surface-container-low);
+    }
+    .atlas-table td {
+      padding: var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+      font-size: 0.95rem;
+      color: var(--on-surface-variant);
+    }
+    .atlas-table tr:last-child td {
+      border-bottom: none;
+    }
+    .atlas-table td:first-child {
+      font-family: var(--font-headline);
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      white-space: nowrap;
+    }
+    .atlas-table strong {
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+
+    /* 5-Domain Density Cascade */
+    .domain-cascade {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-xl);
+    }
+    .domain-step {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .domain-step h4 {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--on-surface);
+    }
+    .domain-step p {
+      font-size: 0.88rem;
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+
+    /* 18-Lesson Curriculum Atlas */
+    .atlas-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: end;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .search-field {
+      display: grid;
+      gap: 4px;
+      min-width: 240px;
+    }
+    .search-field label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .text-input {
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+    }
+
+    .curriculum-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .lesson-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .lesson-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      text-align: left;
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+      color: var(--on-surface);
+      font-family: inherit;
+    }
+    .lesson-card:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .lesson-card.is-selected {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+    .lesson-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .lesson-card h3 {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      line-height: 1.2;
+      color: var(--on-surface);
+    }
+    .lesson-card p {
+      font-size: 0.88rem;
+      color: var(--on-surface-variant);
+      line-height: 1.48;
+    }
+
+    .lesson-detail-panel {
+      position: sticky;
+      top: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .lesson-detail-panel blockquote {
+      margin: 0;
+      border-left: 2px solid var(--primary);
+      padding-left: var(--space-md);
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: 1.22rem;
+      line-height: 1.38;
+      color: var(--on-surface);
+    }
+    .detail-list {
+      margin: 0;
+      padding-left: 1.15rem;
+      display: grid;
+      gap: var(--space-xs);
+      color: var(--on-surface-variant);
+      font-size: 0.94rem;
+    }
+    .detail-list li strong {
+      color: var(--on-surface);
+    }
+
+    /* Laws & Glossary */
+    .laws-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .law-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .law-card h4 {
+      font-family: var(--font-headline);
+      font-size: 1.22rem;
+      color: var(--on-surface);
+    }
+    .law-card p {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+
+    details.glossary-drawer {
+      margin-top: var(--space-xl);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    details.glossary-drawer summary {
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      min-height: 44px;
+    }
+    details.glossary-drawer summary::-webkit-details-marker { display: none; }
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .glossary-item {
+      border-top: var(--hairline);
+      padding-top: var(--space-sm);
+      display: grid;
+      gap: 4px;
+    }
+    .glossary-item dt {
+      font-family: var(--font-headline);
+      font-size: 1.18rem;
+      color: var(--primary);
+    }
+    .glossary-item dd {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+
+    /* Footer / Colophon */
+    footer.colophon {
+      padding: var(--space-xl) 0 var(--space-2xl);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+      align-items: baseline;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      padding: var(--space-xl);
+      text-align: center;
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      display: grid;
+      gap: var(--space-sm);
+      justify-items: center;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .scrolly,
+      .sim-layout,
+      .curriculum-split {
+        grid-template-columns: 1fr;
+      }
+      .scrolly-graphic {
+        height: auto;
+        min-height: 430px;
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        background: var(--background);
+        border-bottom: var(--hairline);
+      }
+      .steps { padding: var(--space-lg) 0 var(--space-xl); }
+      .step { min-height: 56vh; }
+      .arc-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .domain-cascade { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sim-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .lesson-detail-panel { position: static; }
+    }
+
+    @media (max-width: 640px) {
+      .wrap { padding: 0 var(--space-md); }
+      .arc-strip,
+      .domain-cascade,
+      .sim-metrics,
+      .observatory-readout {
+        grid-template-columns: 1fr;
+      }
+      .hero-header { padding: var(--space-xl) 0 var(--space-lg); }
+      .section-block { padding: var(--space-xl) 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero-header">
+    <div class="wrap">
+      <div class="hero-meta-row">
+        <span class="badge badge-brass">Volume Two · 18 Lessons</span>
+        <span class="badge">Keely · Russell · Schauberger · Bearden</span>
+      </div>
+      <h1 class="hero-title">Applied Vibratory Power &amp; <em>Zero Point</em> Activation</h1>
+      <span class="deck-brass">An Interactive Observatory Guide to Sympathetic Scalar Engineering</span>
+
+      <div class="hero-grid">
+        <p class="hero-lede">
+          Conventional engineering relies on explosive combustion, electrical resistance, and brute-force extraction. <em>Vibration: Volume Two</em> maps the opposite path: conditioning a triune harmonic field (3–6–9) until stillness itself—Keely’s Neutral Center—is gently coaxed into releasing usable kinetic and electrical power.
+        </p>
+        <div class="hero-quote">
+          <blockquote>“The ether cannot be forced—it must be persuaded through harmony.”</blockquote>
+          <span class="muted-label">John Worrell Keely · Paraphrased in Lesson 8</span>
+        </div>
+      </div>
+
+      <nav class="arc-strip" aria-label="Five parts of Volume Two">
+        <a class="arc-link" href="#architecture">
+          <span class="coord-label">Part I · L1–L3</span>
+          <span class="arc-title">Foundations of Applied Vibration</span>
+          <span class="arc-range">Triune 3–6–9, Thermal Tuning, Scalar Coherence</span>
+        </a>
+        <a class="arc-link" href="#architecture">
+          <span class="coord-label">Part II · L4–L6</span>
+          <span class="arc-title">Harmonic Structuring</span>
+          <span class="arc-range">Octave Shells, Phase Conjugation, Implosion</span>
+        </a>
+        <a class="arc-link" href="#architecture">
+          <span class="coord-label">Part III · L7–L9</span>
+          <span class="arc-title">Ether Access &amp; The Source</span>
+          <span class="arc-range">Liberator, Vacuum Dipole, Neutral Center</span>
+        </a>
+        <a class="arc-link" href="#simulator">
+          <span class="coord-label">Part IV · L10–L12</span>
+          <span class="arc-title">Activation &amp; Transduction</span>
+          <span class="arc-range">Zero Point Nudge, Angle Fracture, Mind Coupling</span>
+        </a>
+        <a class="arc-link" href="#curriculum">
+          <span class="coord-label">Part V · L13–L18</span>
+          <span class="arc-title">Conversion Infrastructure</span>
+          <span class="arc-range">Wavefield Cubes, Phase-Lock, Vibratory Generator</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- SECTION 1: STICKY SCROLLYTELLING ARCHITECTURE -->
+    <section class="section-block" id="architecture">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="deck-brass">01 · Core Vibratory Sequence</span>
+          <h2>How Scalar Stillness Refracts into Usable Work</h2>
+          <p>
+            Scroll through the six structural stages connecting Lesson 1 to Lesson 18. Each stage builds one geometric and harmonic condition around the central fulcrum until rest becomes directional flow.
+          </p>
+        </div>
+
+        <div class="scrolly">
+          <figure class="scrolly-graphic" aria-label="Interactive evolving diagram of the Neutral Center and scalar containment architecture">
+            <div class="observatory-frame">
+              <div class="observatory-top">
+                <span class="coord-label" id="vizStageLabel">Stage 01 · Triune 3–6–9 Control</span>
+                <span class="badge badge-brass" id="vizLessonsBadge">Lessons 1–2</span>
+              </div>
+
+              <div class="observatory-well">
+                <svg class="observatory-svg" viewBox="0 0 520 420" role="img" aria-labelledby="svgTitle svgDesc">
+                  <title id="svgTitle">Scalar Neutral Center Architecture</title>
+                  <desc id="svgDesc">Schematic showing triune flows, octave shells, implosive vortex, Neutral Center fulcrum, and wavefield extraction.</desc>
+
+                  <!-- Coordinate Reticle (Always visible background) -->
+                  <g stroke="var(--outline-variant)" stroke-width="1" fill="none">
+                    <line x1="260" y1="20" x2="260" y2="400" stroke-dasharray="3 4" />
+                    <line x1="40" y1="210" x2="480" y2="210" stroke-dasharray="3 4" />
+                    <circle cx="260" cy="210" r="175" opacity="0.45" />
+                    <circle cx="260" cy="210" r="32" stroke="var(--outline)" />
+                  </g>
+
+                  <!-- Layer 5: Russell Wavefield Cube & Extraction Bridge (Beat 6) -->
+                  <g id="layer-cube" class="svg-layer">
+                    <rect x="115" y="65" width="290" height="290" fill="none" stroke="var(--data-3)" stroke-width="1.5" stroke-dasharray="6 4" />
+                    <polygon points="260,42 428,210 260,378 92,210" fill="none" stroke="var(--outline)" stroke-width="1.2" />
+                    <!-- Transfer bridge to electrical output -->
+                    <path d="M 405,210 L 456,210 M 446,198 L 460,210 L 446,222" fill="none" stroke="var(--data-3)" stroke-width="2" />
+                    <rect x="462" y="190" width="44" height="40" rx="4" fill="var(--surface-container-high)" stroke="var(--data-3)" stroke-width="1.5" />
+                    <text x="484" y="214" text-anchor="middle" fill="var(--data-3)" font-family="JetBrains Mono, monospace" font-size="11">LOAD</text>
+                  </g>
+
+                  <!-- Layer 1: Nested Harmonic Octave Shells (Beat 2) -->
+                  <g id="layer-shells" class="svg-layer">
+                    <circle cx="260" cy="210" r="150" fill="none" stroke="var(--tertiary)" stroke-width="1.2" stroke-dasharray="2 3" />
+                    <circle cx="260" cy="210" r="115" fill="none" stroke="var(--tertiary)" stroke-width="1.6" />
+                    <circle cx="260" cy="210" r="82" fill="none" stroke="var(--primary)" stroke-width="1.5" opacity="0.85" />
+                    <text x="260" y="54" text-anchor="middle" fill="var(--tertiary)" font-family="JetBrains Mono, monospace" font-size="10">4× f₁ OCTAVE SHELL</text>
+                    <text x="260" y="88" text-anchor="middle" fill="var(--tertiary)" font-family="JetBrains Mono, monospace" font-size="10">2× f₁ BOUNDARY</text>
+                  </g>
+
+                  <!-- Layer 2: Implosive Spiral & Phase Conjugation (Beat 3) -->
+                  <g id="layer-implosion" class="svg-layer">
+                    <path d="M 260,65 C 345,65 398,132 394,210 C 390,280 330,328 260,326 C 198,324 152,272 156,210 C 160,158 205,124 256,128 C 296,131 322,166 318,206 C 314,238 286,258 260,254"
+                          fill="none" stroke="var(--tertiary)" stroke-width="1.8" />
+                    <path d="M 260,355 C 175,355 122,288 126,210 C 130,140 190,92 260,94 C 322,96 368,148 364,210 C 360,262 315,296 264,292"
+                          fill="none" stroke="var(--primary)" stroke-width="1.6" stroke-dasharray="5 3" />
+                    <text x="108" y="346" text-anchor="middle" fill="var(--tertiary)" font-family="JetBrains Mono, monospace" font-size="10">CENTRIPETAL COOLING</text>
+                    <text x="412" y="82" text-anchor="middle" fill="var(--primary)" font-family="JetBrains Mono, monospace" font-size="10">PHASE CONJUGATE (-t)</text>
+                  </g>
+
+                  <!-- Layer 0: Triune 3-6-9 Streams (Beat 1) -->
+                  <g id="layer-triune" class="svg-layer">
+                    <!-- 3 Creative (inward mint) -->
+                    <path d="M 92,115 Q 175,145 232,192" fill="none" stroke="var(--data-3)" stroke-width="2.2" />
+                    <polygon points="235,194 223,192 229,183" fill="var(--data-3)" />
+                    <circle cx="88" cy="112" r="14" fill="var(--surface-container-high)" stroke="var(--data-3)" stroke-width="1.6" />
+                    <text x="88" y="116" text-anchor="middle" fill="var(--data-3)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">3</text>
+                    <text x="88" y="90" text-anchor="middle" fill="var(--on-surface-variant)" font-family="JetBrains Mono, monospace" font-size="10">CREATIVE</text>
+
+                    <!-- 6 Transmissive (bridging sky) -->
+                    <path d="M 88,308 Q 168,280 232,228" fill="none" stroke="var(--tertiary)" stroke-width="2.2" stroke-dasharray="5 3" />
+                    <circle cx="88" cy="308" r="14" fill="var(--surface-container-high)" stroke="var(--tertiary)" stroke-width="1.6" />
+                    <text x="88" y="312" text-anchor="middle" fill="var(--tertiary)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">6</text>
+                    <text x="88" y="335" text-anchor="middle" fill="var(--on-surface-variant)" font-family="JetBrains Mono, monospace" font-size="10">TRANSMISSIVE</text>
+
+                    <!-- 9 Attractive / Dominant (brass ring/node) -->
+                    <path d="M 432,210 Q 350,210 292,210" fill="none" stroke="var(--primary)" stroke-width="2.2" />
+                    <circle cx="432" cy="210" r="14" fill="var(--surface-container-high)" stroke="var(--primary)" stroke-width="1.6" />
+                    <text x="432" y="214" text-anchor="middle" fill="var(--primary)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">9</text>
+                    <text x="432" y="238" text-anchor="middle" fill="var(--on-surface-variant)" font-family="JetBrains Mono, monospace" font-size="10">DOMINANT</text>
+                  </g>
+
+                  <!-- Layer 3: The Source / Neutral Center Fulcrum (Beat 4) -->
+                  <g id="layer-neutral" class="svg-layer">
+                    <circle id="neutralHalo" class="svg-pulse-ring" cx="260" cy="210" r="46" fill="var(--brass-tint)" stroke="var(--primary)" stroke-width="1.5" />
+                    <circle cx="260" cy="210" r="18" fill="var(--background)" stroke="var(--primary)" stroke-width="2.2" />
+                    <circle cx="260" cy="210" r="4" fill="var(--on-surface)" />
+                    <text x="260" y="274" text-anchor="middle" fill="var(--primary)" font-family="JetBrains Mono, monospace" font-size="10">NEUTRAL CENTER</text>
+                  </g>
+
+                  <!-- Layer 4: Zero Point Activation & Incident Fracture Vectors (Beat 5) -->
+                  <g id="layer-fracture" class="svg-layer">
+                    <!-- Sympathetic nudge arrow -->
+                    <path d="M 260,126 L 260,174" fill="none" stroke="var(--data-4)" stroke-width="2.2" />
+                    <polygon points="260,179 255,168 265,168" fill="var(--data-4)" />
+                    <text x="260" y="116" text-anchor="middle" fill="var(--data-4)" font-family="JetBrains Mono, monospace" font-size="10">SYMPATHETIC DISTURBANCE</text>
+                    <!-- Refraction rays at angle of incidence -->
+                    <path d="M 278,210 L 380,145" fill="none" stroke="var(--primary)" stroke-width="1.8" />
+                    <path d="M 278,210 L 380,275" fill="none" stroke="var(--data-4)" stroke-width="1.8" stroke-dasharray="4 3" />
+                    <path d="M 314,187 A 58,58 0 0,1 314,233" fill="none" stroke="var(--on-surface-variant)" stroke-width="1.2" />
+                    <text x="342" y="214" fill="var(--on-surface)" font-family="JetBrains Mono, monospace" font-size="10">θ REFRACTION</text>
+                  </g>
+                </svg>
+              </div>
+
+              <div class="observatory-readout">
+                <div class="readout-cell">
+                  <span class="muted-label">Dominant State</span>
+                  <span class="readout-val" id="vizStateVal">Triune Alignment</span>
+                </div>
+                <div class="readout-cell">
+                  <span class="muted-label">Governing Law</span>
+                  <span class="readout-val" id="vizLawVal">Law of Force &amp; Law 13</span>
+                </div>
+                <div class="readout-cell">
+                  <span class="muted-label">Energy Flow</span>
+                  <span class="readout-val" id="vizFlowVal">3 → 6 → 9 Preparation</span>
+                </div>
+              </div>
+            </div>
+          </figure>
+
+          <div class="steps" id="steps"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: INTERACTIVE TRIUNE 3-6-9 & WAVEFIELD FRACTURE SIMULATOR -->
+    <section class="section-block" id="simulator">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="deck-brass">02 · Interactive Harmonic Workbench</span>
+          <h2>Test Triune Alignment, Thermal Cooling, and Wavefield Fracture</h2>
+          <p>
+            Volume Two argues that power emerges only when all three streams (3–6–9) operate together in a cooled, phase-coherent enclosure—and that a slight asymmetry refracts rest into motion at a chosen angle of incidence. Adjust the parameters below to observe how equilibrium shifts from poised stillness to kinetic output or entropic collapse.
+          </p>
+        </div>
+
+        <div class="sim-layout">
+          <div class="panel">
+            <div class="observatory-top" style="margin-bottom: var(--space-sm);">
+              <span class="coord-label" id="simModeBadge">Mode: Poised Scalar Equilibrium</span>
+              <button type="button" class="btn" id="audioToggleBtn" onclick="toggleAudioTriad()">
+                Audition 3:6:9 Triad
+              </button>
+            </div>
+            <div class="sim-canvas-wrap">
+              <canvas id="waveCanvas" aria-label="Live waveform and scalar containment visualization"></canvas>
+            </div>
+
+            <div class="sim-metrics">
+              <div class="metric-tile">
+                <span class="muted-label">Scalar Coherence</span>
+                <span class="metric-num" id="metricCoherence">94%</span>
+                <span class="metric-note" id="metricCoherenceNote">Phase-locked shell</span>
+              </div>
+              <div class="metric-tile">
+                <span class="muted-label">Triune Balance</span>
+                <span class="metric-num" id="metricSymmetry">0.98</span>
+                <span class="metric-note" id="metricSymmetryNote">Poised fulcrum</span>
+              </div>
+              <div class="metric-tile">
+                <span class="muted-label">Infrared Noise</span>
+                <span class="metric-num" id="metricThermal">18%</span>
+                <span class="metric-note" id="metricThermalNote">Cooled (Syntropic)</span>
+              </div>
+              <div class="metric-tile">
+                <span class="muted-label">Refracted Output</span>
+                <span class="metric-num" id="metricOutput">0.42 kW</span>
+                <span class="metric-note" id="metricOutputNote">Field Induction</span>
+              </div>
+            </div>
+
+            <div class="sim-diagnosis" id="simDiagnosis">
+              <span class="coord-label">Observatory Interpretation</span>
+              <p id="simDiagnosisText">
+                Creative (3), Transmissive (6), and Dominant (9) streams are closely matched inside a cooled cavity. Slight phase offset gently disturbs the Neutral Center without fracturing scalar coherence.
+              </p>
+            </div>
+          </div>
+
+          <div class="panel-low">
+            <div class="controls-stack">
+              <div>
+                <span class="muted-label" style="display:block; margin-bottom: var(--space-sm);">Load Condition Presets</span>
+                <div class="preset-row">
+                  <button type="button" class="btn is-selected" data-preset="equilibrium" onclick="applySimPreset('equilibrium', this)">1. Poised Neutral Center</button>
+                  <button type="button" class="btn" data-preset="activation" onclick="applySimPreset('activation', this)">2. Zero Point Nudge</button>
+                  <button type="button" class="btn" data-preset="vortex" onclick="applySimPreset('vortex', this)">3. Implosive Vortex (90°)</button>
+                  <button type="button" class="btn" data-preset="overload" onclick="applySimPreset('overload', this)">4. Thermal Overload</button>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <div class="control-header">
+                  <label for="sliderCreative">Creative Stream (3 · Syntropic Root)</label>
+                  <span class="control-val" id="valCreative">72</span>
+                </div>
+                <input type="range" id="sliderCreative" min="0" max="100" value="72" oninput="updateSimFromControl()">
+              </div>
+
+              <div class="control-group">
+                <div class="control-header">
+                  <label for="sliderTransmissive">Transmissive Stream (6 · Enharmonic Bridge)</label>
+                  <span class="control-val" id="valTransmissive">70</span>
+                </div>
+                <input type="range" id="sliderTransmissive" min="0" max="100" value="70" oninput="updateSimFromControl()">
+              </div>
+
+              <div class="control-group">
+                <div class="control-header">
+                  <label for="sliderDominant">Dominant Attraction (9 · Tuning Center)</label>
+                  <span class="control-val" id="valDominant">76</span>
+                </div>
+                <input type="range" id="sliderDominant" min="0" max="100" value="76" oninput="updateSimFromControl()">
+              </div>
+
+              <div class="control-group">
+                <div class="control-header">
+                  <label for="sliderInfrared">Infrared Heat (Thermal Agitation · Law 13)</label>
+                  <span class="control-val" id="valInfrared">18%</span>
+                </div>
+                <input type="range" id="sliderInfrared" min="0" max="100" value="18" oninput="updateSimFromControl()">
+              </div>
+
+              <div class="control-group">
+                <div class="control-header">
+                  <label for="sliderAngle">Wavefield Incident Angle (Lesson 11)</label>
+                  <span class="control-val" id="valAngle">45° · Field Induction</span>
+                </div>
+                <input type="range" id="sliderAngle" min="0" max="90" value="45" oninput="updateSimFromControl()">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: FOUR REBEL SCIENTISTS & DENSITY TRANSITION -->
+    <section class="section-block" id="synthesis">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="deck-brass">03 · Cross-Disciplinary Synthesis</span>
+          <h2>Four Voices Describing One Scalar Medium</h2>
+          <p>
+            A central claim of Volume Two is that nineteenth-century sympathetic physics, twentieth-century wave cosmology, Austrian vortex hydraulics, and modern phase-conjugate electrodynamics describe the same underlying mechanics in different vocabularies.
+          </p>
+        </div>
+
+        <div class="table-scroll">
+          <table class="atlas-table">
+            <thead>
+              <tr>
+                <th>Thinker</th>
+                <th>Name for the Reservoir</th>
+                <th>Core Mechanism</th>
+                <th>Activation Trigger</th>
+                <th>Prototype / Geometry</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>John Worrell Keely</td>
+                <td><strong>Compound Interstitial Ether</strong> &amp; the Neutral Center</td>
+                <td>Triune sympathetic vibration (3 Creative, 6 Transmissive, 9 Attractive) aligning atomic pitch.</td>
+                <td><strong>Sympathetic disturbance</strong> of equilibrium via a subtle dominant third.</td>
+                <td>The Liberator, Sympathetic Transmitter, Resonator Spheres, and Dynasphere.</td>
+              </tr>
+              <tr>
+                <td>Walter Russell</td>
+                <td><strong>Still Magnetic Light</strong> &amp; Inertial Fulcrums</td>
+                <td>Rhythmic Balanced Interchange (RBI): waves curve inward toward rest and unwind outward to radiation.</td>
+                <td><strong>Desire / polarization</strong> breaking inertial stillness into reciprocal spiral motion.</td>
+                <td>Wavefield Cubes surrounding a central sphere of rest; octave spiral charts.</td>
+              </tr>
+              <tr>
+                <td>Viktor Schauberger</td>
+                <td><strong>Fluid Aether</strong> carried in implosive flow</td>
+                <td>Logarithmic centripetal spiraling that reduces infrared heat, densifies structure, and generates charge.</td>
+                <td><strong>Vortex density threshold</strong> where frictionless cooling restores vibratory purity.</td>
+                <td>The Repulsine, egg-shaped implosion chambers, and hyperbolic vortex nozzles.</td>
+              </tr>
+              <tr>
+                <td>Tom Bearden</td>
+                <td><strong>Vacuum Dipole</strong> &amp; Dirac Negative Energy Sea</td>
+                <td>Phase conjugation (time-reversed waves) creating self-ordering, counter-entropic potential loops.</td>
+                <td><strong>Symmetry-breaking dipole</strong> producing non-zero Poynting flow from scalar balance.</td>
+                <td>Phase-conjugate scalar fields and asymmetrical vacuum-pumped circuits.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div style="margin-top: var(--space-xl);">
+          <span class="coord-label" style="display:block; margin-bottom: var(--space-sm);">Lesson 15 · Five-Domain Density Cascade (Resonant Induction Without Pushing Particles)</span>
+          <div class="domain-cascade">
+            <div class="domain-step">
+              <span class="badge">01 · Scalar</span>
+              <h4>Scalar Domain</h4>
+              <p>Pre-atomic, non-propagating energy held in zero-time equilibrium at the Neutral Center.</p>
+            </div>
+            <div class="domain-step">
+              <span class="badge">02 · Etheric</span>
+              <h4>Etheric Domain</h4>
+              <p>Interatomic etheron medium organized by triune vibration rather than particulate collision.</p>
+            </div>
+            <div class="domain-step">
+              <span class="badge badge-brass">03 · Atomic</span>
+              <h4>Atomic Domain</h4>
+              <p>Subatomic and atomic entities adjust oscillation pitch in sympathetic agreement (Laws 12 &amp; 22).</p>
+            </div>
+            <div class="domain-step">
+              <span class="badge badge-mint">04 · Kinetic</span>
+              <h4>Molecular / Kinetic</h4>
+              <p>Visible rotation, lift, or mechanical pressure emerges as wavefields refract outward.</p>
+            </div>
+            <div class="domain-step">
+              <span class="badge badge-coral">05 · Electric</span>
+              <h4>Electrodynamic</h4>
+              <p>Piezoelectric or magnetoelastic bridges translate phase oscillation into regulated current.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: ALL 18 LESSONS INTERACTIVE CURRICULUM ATLAS -->
+    <section class="section-block" id="curriculum">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="deck-brass">04 · Complete 18-Lesson Curriculum Atlas</span>
+          <h2>Navigate All Five Parts of Volume Two</h2>
+          <p>
+            Filter by structural part or search any concept, scientist, or Keely Law. Select any lesson card to inspect its anchor maxim, engineering mechanics, and role in the scalar-to-electric progression.
+          </p>
+        </div>
+
+        <div class="atlas-controls">
+          <div class="filter-pills" role="group" aria-label="Filter lessons by part">
+            <button type="button" class="btn is-selected" data-part="all" onclick="filterPart('all', this)">All 18 Lessons</button>
+            <button type="button" class="btn" data-part="1" onclick="filterPart('1', this)">Part I · Foundations</button>
+            <button type="button" class="btn" data-part="2" onclick="filterPart('2', this)">Part II · Structuring</button>
+            <button type="button" class="btn" data-part="3" onclick="filterPart('3', this)">Part III · Ether Access</button>
+            <button type="button" class="btn" data-part="4" onclick="filterPart('4', this)">Part IV · Activation</button>
+            <button type="button" class="btn" data-part="5" onclick="filterPart('5', this)">Part V · Conversion</button>
+          </div>
+
+          <div class="search-field">
+            <label for="lessonSearch">Search Lessons or Laws</label>
+            <input type="search" id="lessonSearch" class="text-input" placeholder="e.g. Liberator, Law 13, Cube..." oninput="filterLessonSearch(this.value)">
+          </div>
+        </div>
+
+        <div class="curriculum-split">
+          <div class="lesson-grid" id="lessonGrid"></div>
+
+          <aside class="panel lesson-detail-panel" id="lessonDetailPanel" aria-live="polite">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); flex-wrap:wrap;">
+              <span class="coord-label" id="detailPartLabel">Part I · Lesson 1 · Page 6</span>
+              <span class="badge badge-brass" id="detailLawBadge">Law of Force</span>
+            </div>
+            <h3 id="detailTitle" style="font-size: 1.75rem; line-height:1.15;">Triune Resonance Control — Directing Vibration with Precision</h3>
+            <blockquote id="detailQuote">“All force is vibration. All motion is oscillation. All power is a resultant of their interplay.”</blockquote>
+            <p id="detailSummary" style="color:var(--on-surface-variant); font-size:0.96rem;"></p>
+            <div>
+              <span class="muted-label" style="display:block; margin-bottom: var(--space-xs);">Key Principles &amp; Mechanics</span>
+              <ul class="detail-list" id="detailPoints"></ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: KEELY'S LAWS & GLOSSARY -->
+    <section class="section-block" id="laws-glossary">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="deck-brass">05 · Theoretical Anchors &amp; Terminology</span>
+          <h2>Keely’s Governing Laws and Core SVP Vocabulary</h2>
+          <p>
+            Each lesson in Volume Two anchors its engineering claims in John Keely’s Forty Laws of Sympathetic Vibratory Physics. Below are the primary laws cited across the eighteen chapters, followed by an interactive reference glossary.
+          </p>
+        </div>
+
+        <div class="laws-grid" id="lawsGrid"></div>
+
+        <details class="glossary-drawer" open>
+          <summary>
+            <div>
+              <span class="deck-brass">Reference Index · 22 Core Terms</span>
+              <h3 style="font-size: 1.6rem; margin-top: 2px;">Glossary of Sympathetic Vibratory Terms</h3>
+            </div>
+            <span class="badge">Toggle Index</span>
+          </summary>
+
+          <div style="margin-top: var(--space-md); max-width: 340px;">
+            <div class="search-field">
+              <label for="glossarySearch">Filter Glossary Terms</label>
+              <input type="search" id="glossarySearch" class="text-input" placeholder="Filter by term or lesson..." oninput="filterGlossary(this.value)">
+            </div>
+          </div>
+
+          <dl class="glossary-grid" id="glossaryGrid"></dl>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap colophon">
+    <div>
+      <strong style="color:var(--on-surface); font-family:var(--font-headline); font-size:1.15rem;">Source Basis</strong><br>
+      Synthesized from <em>Vibration — Volume Two: Applied Vibratory Power and Zero Point Activation</em> by Dale Pond (April 2025, Pond Science Institute, La Junta, Colorado), integrating the models of John Worrell Keely, Walter Russell, Viktor Schauberger, and Tom Bearden.
+    </div>
+    <div class="muted-label">
+      Interactive Observatory Walkthrough · 18 Lessons · 5 Parts
+    </div>
+  </footer>
+
+  <script>
+    // ═══════════════════════════════════════════════════════════════════════════
+    // DATA: 6 SCROLLYTELLING STAGES
+    // ═══════════════════════════════════════════════════════════════════════════
+    const STEPS = [
+      {
+        stageLabel: `Stage 01 · Triune 3–6–9 Control`,
+        lessonsBadge: `Lessons 1–2`,
+        stateVal: `Triune Alignment`,
+        lawVal: `Law of Force & Law 13`,
+        flowVal: `3 → 6 → 9 Conditioning`,
+        title: `Directing the Three Streams & Cooling Infrared Noise`,
+        body: `All matter is a dynamic rhythmic waveform split between internal structural vibration and external spatial oscillation. Rather than pushing matter by brute force, Volume Two begins by aligning three simultaneous streams—Creative (3, inward syntropy), Transmissive (6, enharmonic bridge), and Attractive/Dominant (9, tuning center)—while lowering infrared heat and applying controlled pressure (Law 13: Sono-Thermity) so thermal chaos yields to phase coherence.`,
+        tags: [`3 · Creative`, `6 · Transmissive`, `9 · Dominant`, `Thermal Cooling`]
+      },
+      {
+        stageLabel: `Stage 02 · Scalar Coherence & Octave Shells`,
+        lessonsBadge: `Lessons 3–4`,
+        stateVal: `Cube-Sphere Equilibrium`,
+        lawVal: `Laws 4, 5, 10 & 22`,
+        flowVal: `Concentric Standing Waves`,
+        title: `Trapping Vibration Inside Nested Harmonic Shells`,
+        body: `Once conditioned, opposing wave vectors are phase-locked in all directions so energy ceases linear radiation and curves back upon itself—forming Keely’s spherical cavity of resonance (Russell’s cube-sphere equilibrium). Surrounding this core with octave-scaled shells (doubling or halving frequency, 2ⁿ × f₁) builds a fractal containment lattice that acts simultaneously as shield and capacitor.`,
+        tags: [`Standing Waves`, `2ⁿ × f₁ Octaves`, `Fractal Envelopment`, `Dynamic Equilibrium`]
+      },
+      {
+        stageLabel: `Stage 03 · Phase Conjugation & Implosion`,
+        lessonsBadge: `Lessons 5–6`,
+        stateVal: `Counter-Entropic Spiral`,
+        lawVal: `Laws 11, 13, 21 & 23`,
+        flowVal: `Inward Centripetal Focus`,
+        title: `Reversing Dissipation Through Time-Reversed Potentials & Vortices`,
+        body: `Instead of explosive outward radiation, the harmonic shell is excited with a phase-inverted counter-wave (Tom Bearden’s phase conjugation) that retraces outward vectors back toward the core. Paired with Viktor Schauberger’s frictionless logarithmic centripetal spiral, the medium cools, densifies, and concentrates energy like an optical lens made of stillness.`,
+        tags: [`Time-Reversed Wave`, `Centripetal Vortex`, `Syntropy Amplified`, `Zero Friction`]
+      },
+      {
+        stageLabel: `Stage 04 · Etheric Reservoir & Neutral Center`,
+        lessonsBadge: `Lessons 7–9`,
+        stateVal: `Poised Neutral Center`,
+        lawVal: `Laws 1, 2, 6, 15 & 17`,
+        flowVal: `Latent Scalar Potential`,
+        title: `Interfacing with The Source via Sympathetic Instruments`,
+        body: `Keely’s Liberator and Sympathetic Transmitter were vibratory exciters, not fuel engines. By matching triune tones without contact, they connected to the compound interstitial ether—an infinite reservoir also described as Dirac’s negative energy sea, Bearden’s vacuum dipole, and Russell’s Still Magnetic Light. At the core sits the Neutral Center: total equilibrium containing all possible motion in latency.`,
+        tags: [`The Liberator`, `Interstitial Ether`, `Vacuum Dipole`, `Scalar Stillness`]
+      },
+      {
+        stageLabel: `Stage 05 · Activation & Wavefield Fracture`,
+        lessonsBadge: `Lessons 10–12`,
+        stateVal: `Refracted Equilibrium`,
+        lawVal: `Laws 6, 7, 8 & 17`,
+        flowVal: `Angle-Steered Release`,
+        title: `Disturbing the Fulcrum & Steering the Angle of Refraction`,
+        body: `Zero Point activation is not violent breakdown—it is a delicate sympathetic dissonance, like whispering to a poised tightrope walker. The resulting scalar pressure refracts into kinetic form according to its incident angle: 0° yields linear expansion, intermediate angles generate field currents, and 90° produces torsional implosion. Coherent operator focus (Lesson 12) can further stabilize or initiate this disturbance.`,
+        tags: [`Sympathetic Nudge`, `0°–90° Refraction`, `Restorative Force`, `Mind–Field Coupling`]
+      },
+      {
+        stageLabel: `Stage 06 · Phase-Locked Extraction & Generator`,
+        lessonsBadge: `Lessons 13–18`,
+        stateVal: `Regulated Sympathetic Output`,
+        lawVal: `Laws 9, 10, 17 & 19–26`,
+        flowVal: `Closed Rhythmic Interchange`,
+        title: `Breathing Wavefields into Regulated Electric Current`,
+        body: `Energy released from rest dissipates unless captured inside a phase-locked aggregate resonating in unison with the dominant tone. Governed by Russell’s Wavefield Cube—inhaling into rest and exhaling into expression—a sympathetic transfer bridge steps down etheric tension through five density domains into usable AC/DC current while returning residual harmonics to keep the Neutral Center balanced.`,
+        tags: [`Wavefield Cube`, `Phase-Locked Aggregate`, `Sympathetic Transfer`, `Vibratory Generator`]
+      }
+    ];
+
+    // ═══════════════════════════════════════════════════════════════════════════
+    // DATA: ALL 18 LESSONS (GROUNDED IN VOLUME TWO)
+    // ═══════════════════════════════════════════════════════════════════════════
+    const LESSONS = [
+      {
+        id: 1, part: 1, page: 6,
+        title: `Triune Resonance Control — Directing Vibration with Precision`,
+        law: `Law of Force · Sympathetic Association`,
+        quote: `“All force is vibration. All motion is oscillation. All power is a resultant of their interplay.”`,
+        summary: `Establishes that matter is a dynamic triple-stream waveform rather than solid inertia. Differentiates internal structural vibration from external spatial oscillation so operators can coax matter sympathetically instead of using brute force.`,
+        points: [
+          `<strong>Creative (3):</strong> Syntropic, formative inward motion establishing the waveform root.`,
+          `<strong>Transmissive (6):</strong> Enharmonic dispersive bridge linking source and receiver.`,
+          `<strong>Attractive / Dominant (9):</strong> Centripetal tuning signature that focuses energy to a usable node.`
+        ]
+      },
+      {
+        id: 2, part: 1, page: 11,
+        title: `Thermal and Pressure Modulation in Vibratory Fields`,
+        law: `Law 13 (Sono-Thermity) · Laws 21 & 23`,
+        quote: `“Temperature is not heat. It is vibratory frequency increase. Heat is infra-red vibration.”`,
+        summary: `Defines heat as infrared-frequency agitation and demonstrates how lowering infrared noise while applying controlled pressure preconditions an aggregate for scalar phase-lock.`,
+        points: [
+          `<strong>Preconditioning sequence:</strong> Cool infrared input, tune pressure to densify wave convergence, then apply 3–6–9 excitation.`,
+          `<strong>Schauberger confirmation:</strong> Frictionless inward spiraling naturally cools water and elevates molecular syntropy.`,
+          `<strong>Sono-Thermity (Law 13):</strong> Sound (vibration) and heat (infrared) are transmutable under exact phase conditions.`
+        ]
+      },
+      {
+        id: 3, part: 1, page: 16,
+        title: `Scalar Coherence — Establishing Dominant Field Stability`,
+        law: `Laws 4, 5, 10, 22 & 25`,
+        quote: `“All motion seeks rest. The neutral center is the point of rest from which all motion issues and to which all motion returns.”`,
+        summary: `Constructs a spherical resonant cavity where opposing vibrations cancel outward linear propagation and fold inward into a stationary, high-potential scalar enclosure.`,
+        points: [
+          `<strong>Cube-sphere equilibrium:</strong> Opposing spiral waves cancel motion while centering latent pressure.`,
+          `<strong>Demonstration:</strong> Tuned metallic spheres and resonating chambers show zero apparent motion yet high latent pressure when disturbed.`,
+          `<strong>Goal:</strong> Build a receptive vibratory trapdoor into stillness prior to activation.`
+        ]
+      },
+      {
+        id: 4, part: 2, page: 21,
+        title: `Nested Harmonic Shells — Fractal Envelopment and Octave Binding`,
+        law: `Laws 10 & 22`,
+        quote: `“Nature works by harmonic and sympathetic increments—layer upon layer, tone upon tone, shell upon shell.”`,
+        summary: `Wraps the scalar cavity inside concentric standing-wave boundaries scaled by powers of two (octaves), reflecting escaping energy inward and coupling etheric to molecular scales.`,
+        points: [
+          `<strong>Octave laddering:</strong> Frequencies ascend and descend via 2ⁿ × f₁, forming sympathetic copies at higher or lower energy states.`,
+          `<strong>Three shell functions:</strong> Containment (prevents radiation loss), amplification (multiplies energy density), and triune coupling.`,
+          `<strong>Russell’s shell spiral:</strong> Wave motion curves through octaves inward to syntropic rest and outward to entropic radiation.`
+        ]
+      },
+      {
+        id: 5, part: 2, page: 26,
+        title: `Phase Conjugation and Time-Reversed Potentials`,
+        law: `Law of Force · Sympathetic Reaggregation`,
+        quote: `“To move toward syntropy is to move against time’s decay—back toward the original scalar potential.”`,
+        summary: `Connects Bearden’s phase-conjugate optics and negentropic loops to Russell’s Rhythmic Balanced Interchange, using reverse-phase excitation to pull radiating waves back into the center.`,
+        points: [
+          `<strong>Vibratory time-direction:</strong> Entropy is centrifugal forward time (6); syntropy is centripetal reverse time (3); dominant (9) is zero-time balance.`,
+          `<strong>Implementation:</strong> Drive fundamental (3) and dominant (9) while introducing a reverse-phase signal through an outer shell tuned to 6.`,
+          `<strong>Outcome:</strong> Reabsorption of field radiation and sympathetic magnification without visible input.`
+        ]
+      },
+      {
+        id: 6, part: 2, page: 31,
+        title: `Syntropy Amplified — Building Energy Through Implosive Spirals`,
+        law: `Laws 13, 21 & 23`,
+        quote: `“Implosion is nature’s way of concentrating energy. It does not explode, it contracts into power.”`,
+        summary: `Applies Viktor Schauberger’s logarithmic centripetal vortices to build scalar density not by adding turbulent energy, but by removing thermal chaos and friction.`,
+        points: [
+          `<strong>Explosion vs. implosion:</strong> Explosive systems radiate heat and waste; implosive spirals cool, densify, and self-organize the medium.`,
+          `<strong>Design architecture:</strong> Logarithmic geometries guide intake (3) through a transmissive path (6) onto a dominant scalar node (9).`,
+          `<strong>Lens of stillness:</strong> Phase-lock emerges as random motion cancels at the vortex core.`
+        ]
+      },
+      {
+        id: 7, part: 3, page: 36,
+        title: `The Vibratory Engine — Keely’s Liberator and Sympathetic Transmitter`,
+        law: `Laws 6, 7, 12 & 17`,
+        quote: `“These devices do not generate energy—they release it from within.”`,
+        summary: `Examines how Keely instrumentalized triune harmony in multi-chambered acoustic/etheric apparatus to dissociate matter or transmit force across distance without fuel, wires, or moving parts.`,
+        points: [
+          `<strong>The Liberator:</strong> Multi-chambered resonator triggering molecular subdivision without heat or combustion.`,
+          `<strong>Sympathetic Transmitter:</strong> Broadcasts triune tones into distant receivers to excite neutral centers without physical contact.`,
+          `<strong>Engineering shift:</strong> Replace kinetic moving parts with structured resonant cavities (spheres, cones) that guide vibration.`
+        ]
+      },
+      {
+        id: 8, part: 3, page: 41,
+        title: `Ether as Energy Reservoir — From Keely’s Sea to Bearden’s Dipole`,
+        law: `Laws 2, 5, 15 & 17`,
+        quote: `“This force is held latent in interstitial space—between molecules, atoms, and etherons. It pervades all matter, awaiting disturbance of equilibrium.”`,
+        summary: `Defines the non-material reservoir powering scalar systems, uniting Keely’s etheron sea, Bearden’s symmetry-breaking vacuum dipole, Dirac’s negative energy sea, and Russell’s Still Light.`,
+        points: [
+          `<strong>Etherons:</strong> Smallest sympathetically responsive units of the ether, polarizable via 3–6–9 vibration.`,
+          `<strong>Dipole gateway:</strong> Separated charge acts as a symmetry-breaking conduit allowing latent vacuum potential to flow.`,
+          `<strong>Scalar propagation:</strong> Sympathetic energy travels through ether as scalar coherence rather than particle collision.`
+        ]
+      },
+      {
+        id: 9, part: 3, page: 46,
+        title: `The Source — Defining Scalar Stillness and the Neutral Center`,
+        law: `Laws 1, 6, 11 & 17`,
+        quote: `“Power does not reside in the motion, but in the center that governs it.”`,
+        summary: `Establishes a rigorous vibratory definition of The Source as a fractal point of absolute oscillatory symmetry present inside every atom, molecule, and constructed Neutral Center.`,
+        points: [
+          `<strong>Constructed Neutral Center:</strong> A stillpoint set into equilibrium by triune 3–6–9 tones inside every Keely machine.`,
+          `<strong>Fractal omnipresence:</strong> Every mass contains a scalar node tunable to the universal Neutral Center.`,
+          `<strong>Sacred pivot:</strong> Concludes the preparation phase (Lessons 1–9) by mirroring stillness before displacing it.`
+        ]
+      },
+      {
+        id: 10, part: 4, page: 51,
+        title: `Zero Point Activation — Disturbing the Neutral Center`,
+        law: `Laws 6, 7, 8, 11 & 17`,
+        quote: `“The moment equilibrium is gently disturbed, rest refracts into motion—and latent force becomes kinetic.”`,
+        summary: `Crosses the activation threshold: introducing a subtle asymmetrical dissonance—never brute collapse—prompts the poised scalar equilibrium to release a restorative directional force.`,
+        points: [
+          `<strong>Four-step sequence:</strong> Condition thermally/barometrically, build nested coherence, align 3–6–9 flows, and introduce a gentle dominant third detuning.`,
+          `<strong>Displacement vs. collapse:</strong> Like a breeze nudging a tightrope walker, adjustment produces sustained restorative energy flow.`,
+          `<strong>Historical clues:</strong> Continuous rotation of Keely’s dynaspheres and levitation in Schauberger’s Repulsine.`
+        ]
+      },
+      {
+        id: 11, part: 4, page: 56,
+        title: `Wavefield Fracture — Scalar to Kinetic Transition Dynamics`,
+        law: `Angular Refraction & Wave Theory`,
+        quote: `“To fracture the stillness is to bend rest into motion. This is not destruction—but angular redirection of equilibrium.”`,
+        summary: `Introduces incident angle as a precision steering mechanism: the angle at which scalar equilibrium is perturbed selects whether released pressure manifests as expansion, field, or vortex.`,
+        points: [
+          `<strong>Angle of incidence = form of release:</strong> 0° drives linear expansion/pressure; intermediate angles drive electromagnetic field expression; 90° induces torsional Rayleigh-like implosion.`,
+          `<strong>Russell’s spiral arc:</strong> Motion originates in stillness, arcs orthogonally, and radiates electrically.`,
+          `<strong>Control map:</strong> Turns wavefield fracture from uncontrolled burst into steerable engineering.`
+        ]
+      },
+      {
+        id: 12, part: 4, page: 61,
+        title: `Mind–Field Coupling — Operator Resonance as Disturbance Agent`,
+        law: `Sympathetic Relation · Emotional Phase Symmetry`,
+        quote: `“No instrument will respond unless the operator is in sympathetic relation with the machine.”`,
+        summary: `Examines consciousness as a coherent vibratory organ capable of stabilizing scalar shells, influencing incident refraction angles, and acting as the disturbance switch.`,
+        points: [
+          `<strong>Participant physics:</strong> In scalar resonance, the operator’s mental and emotional coherence contributes directly to field geometry.`,
+          `<strong>Three alignment rules:</strong> The machine must be tuned, the field harmonized, and the operator emotionally neutral and sympathetically engaged.`,
+          `<strong>Scalar modulator:</strong> Coherent thought organizes etheric boundary conditions without mechanical contact.`
+        ]
+      },
+      {
+        id: 13, part: 5, page: 66,
+        title: `Russell’s Wavefield Cubes — Energy Folding Toward or From Rest`,
+        law: `Laws 9, 11 & 22`,
+        quote: `“Motion is born from rest and must return to rest. All energy flows are rhythmic transactions between these two conditions.”`,
+        summary: `Embeds scalar cycles within Walter Russell’s cube-and-sphere architecture, showing how sustainable devices breathe energy inward and outward without depletion.`,
+        points: [
+          `<strong>Dual geometry:</strong> Six flat cube planes mark outer radiation limits surrounding the central sphere of scalar stillness.`,
+          `<strong>Reciprocal halves:</strong> Positive (compressive/formative) and negative (expansive/void) pulses balance across the motionless center.`,
+          `<strong>Sustainability:</strong> Power is borrowed and returned through phase-locked interchange rather than consumed.`
+        ]
+      },
+      {
+        id: 14, part: 5, page: 71,
+        title: `Phase-Locked Aggregates — Containing and Amplifying Zero Point Disturbance`,
+        law: `Laws 10 & 17`,
+        quote: `“It is not enough to disturb the Neutral Center; we must also build the container that allows the disturbance to grow into power.”`,
+        summary: `Designs multi-part tuned aggregates—metallic spheres, vortex chambers, and octave shells—that trap refracted scalar pulses and recirculate them to prevent rapid dissipation.`,
+        points: [
+          `<strong>Five requirements:</strong> Harmonic tuning, octave-scaled shells, minimal internal friction, spherical/spiral geometry, and 3–6–9 channels.`,
+          `<strong>Perpetual resonance:</strong> Captures the pressure pulse, lets it expand harmonically, and reflects residual energy back to the core.`,
+          `<strong>Bridge readiness:</strong> Accumulates energy density safely before electrical extraction begins.`
+        ]
+      },
+      {
+        id: 15, part: 5, page: 76,
+        title: `Sympathetic Transfer — Scalar to Electrical Conversion`,
+        law: `Laws 6, 7 & 17`,
+        quote: `“Transfer occurs only when the dominant of the receiving aggregate is sympathetically matched to the source.”`,
+        summary: `Details how contained scalar vibrations step down across five density domains—Scalar, Etheric, Atomic, Molecular/Kinetic, and Electrodynamic—via phase entrainment instead of conductive wiring.`,
+        points: [
+          `<strong>Resonance replaces conduction:</strong> No particles are forced through resistance; matched oscillations induce net charge oscillation.`,
+          `<strong>Triune bridge:</strong> Creative (3) initiates disturbance, Transmissive (6) links source to load, Dominant (9) locks onto the receiver.`,
+          `<strong>Schauberger corollary:</strong> Peak vortex implosion naturally yields charge differentials and sparkless luminescence.`
+        ]
+      },
+      {
+        id: 16, part: 5, page: 81,
+        title: `Power Extraction Architecture (Feedback Loops & Harmonic Amplifiers)`,
+        law: `Harmonic Reexpression · Centered Symmetry`,
+        quote: `“The energy is not created. It is translated from stillness through resonance and expressed through sympathetic conversion.”`,
+        summary: `Architects the vibratory converter so output current does not drain the scalar cavity, treating the external load as an integrated participant in a closed harmonic feedback loop.`,
+        points: [
+          `<strong>Return field stabilization:</strong> Routes residual harmonic waves back into the scalar containment shell.`,
+          `<strong>Load as resonant loop:</strong> Prevents field bleeding by balancing impedance sympathetically rather than dissipating heat.`,
+          `<strong>Continuous cycle:</strong> Maintains operator safety, field coherence, and reversible energy expression.`
+        ]
+      },
+      {
+        id: 17, part: 5, page: 86,
+        title: `Field Stabilization and Load Balancing (Etheric Engines)`,
+        law: `Harmonic Capacity · Non-Disharmonic Regulation`,
+        quote: `“The more power you extract, the more harmonic your system must remain—else the wavefield collapses and balance is lost.”`,
+        summary: `Addresses the operational hazard of overdrawing a live scalar system—which unbalances triune flows and collapses the Neutral Center—using dynamic buffers and sympathetic detuning breakers.`,
+        points: [
+          `<strong>Dynamic scalar buffer:</strong> Toroidal tuned dielectric shells hold scalar tension during surge loads and reintegrate it smoothly.`,
+          `<strong>Emergency detuning circuit:</strong> Safely breaks sympathetic lock during overload instead of risking resonant burnout.`,
+          `<strong>Repulsine lesson:</strong> Implosive machines cease functioning automatically when natural flow symmetry is violated.`
+        ]
+      },
+      {
+        id: 18, part: 5, page: 91,
+        title: `The Vibratory Generator (Toward a Sympathetic Civilization)`,
+        law: `Laws 2–6, 9, 11, 17 & 19–26 Unified`,
+        quote: `“Power need not be taken violently from nature—it can be sung into being.”`,
+        summary: `Synthesizes all seventeen preceding lessons into a four-component vibratory generator—Activation Core, Octave Containment Shell, Piezo/Magnetoelastic Transfer Bridge, and Feedback Regulator—and frames its ethical stewardship.`,
+        points: [
+          `<strong>Four-phase cycle:</strong> Activation (3–6–9 nudge) → Containment (octave amplification) → Transfer (bridge transduction) → Regulated AC/DC output.`,
+          `<strong>Low-loss materials:</strong> Nested shells built from coherent media such as quartz, bismuth, and copper.`,
+          `<strong>Ethical mandate:</strong> Technology designed as a collaborative custodian of natural rhythms rather than an extractive engine.`
+        ]
+      }
+    ];
+
+    // ═══════════════════════════════════════════════════════════════════════════
+    // DATA: KEELY'S GOVERNING LAWS CITED IN VOLUME TWO
+    // ═══════════════════════════════════════════════════════════════════════════
+    const KEELY_LAWS = [
+      { code: `Law 1 & Law 11`, name: `Latency & Law of Force`, desc: `All motion arises from prior stillness. Energy manifests simultaneously as Creative (3), Transmissive (6), and Attractive (9); when balanced, force is latent.` },
+      { code: `Law 2 & Law 5`, name: `Corporeal & Vibraic Ether`, desc: `All matter vibrates inside an interpenetrating etheric medium; sympathetic energy propagates as a scalar transmissive wave and returns as a dominant harmonic.` },
+      { code: `Law 4 & Law 10`, name: `Harmonic Equilibrium & Pitch`, desc: `Coherent aggregates seek harmonic balance governed by pitch; octaves preserve sympathetic relation across nested shells.` },
+      { code: `Law 6, 7 & 8`, name: `Sympathetic Oscillation, Attraction & Repulsion`, desc: `Resonance transfers across distance without physical contact when dominant pitches match; activation occurs when dominant attraction (9) is slightly unbalanced.` },
+      { code: `Law 9`, name: `Law of Cycles`, desc: `Every vibratory interaction must return to its point of origin—expressed geometrically in Russell’s Rhythmic Balanced Interchange.` },
+      { code: `Law 12 & Law 15`, name: `Atomic & Atomolic Oscillation`, desc: `Subatomic and etheric entities respond to pitched vibratory control; intensifying internal atomic oscillation subdivides cohesion without heat.` },
+      { code: `Law 13`, name: `Law of Sono-Thermity`, desc: `Sound (vibration) and heat (infrared oscillation) are mutually transmutable under tuned phase and pressure conditions.` },
+      { code: `Law 17`, name: `Transformation of Forces`, desc: `Matter, ether, scalar stillness, mechanical lift, and electric current are stepwise inter-convertible through sympathetic resonance.` },
+      { code: `Law 22 & Law 25`, name: `Atomic Pitch & Electrical Variation`, desc: `Atomic oscillation stabilizes in octave-matched sympathetic conditions and shifts predictably under scalar electrical fields.` }
+    ];
+
+    // ═══════════════════════════════════════════════════════════════════════════
+    // DATA: GLOSSARY OF KEY SVP TERMS
+    // ═══════════════════════════════════════════════════════════════════════════
+    const GLOSSARY = [
+      { term: `Centripetal Motion`, lessons: `Lessons 5, 8, 9, 10, 12`, def: `Inward spiraling motion toward a center; associated with syntropy, scalar activation, and energy concentration.` },
+      { term: `Creative (3)`, lessons: `Lessons 1, 5, 15`, def: `The initiating syntropic stream in Keely’s triune system, responsible for formative and inward motion.` },
+      { term: `Dirac Sea`, lessons: `Lessons 8, 9`, def: `Paul Dirac’s theoretical vacuum of infinitely dense, pliable negative energy—known in scalar terms as the Zero Point Field.` },
+      { term: `Dominant Tone (9)`, lessons: `Lessons 1, 3, 7, 10`, def: `The controlling centripetal pitch or vibration that governs sympathetic response and scalar phase lock-in.` },
+      { term: `Enharmonic / Transmissive (6)`, lessons: `Lessons 1, 5, 15`, def: `The dispersive or modulatory vibratory stream acting as an active bridge between creative and dominant flows.` },
+      { term: `Ether (Aether)`, lessons: `Lessons 2, 6, 8, 9`, def: `A non-material, non-propagating vibratory medium of scalar potentials that pervades and organizes all matter.` },
+      { term: `Etheron`, lessons: `Lesson 8`, def: `The smallest sympathetically responsive vibrational unit of the ether, polarizable by triune vibration.` },
+      { term: `Fractal Envelopment`, lessons: `Lesson 4`, def: `Concentric, self-similar layering of harmonic shells across scales that reinforces scalar coherence.` },
+      { term: `Fulcrum`, lessons: `Lessons 1, 9, 10`, def: `The vibratory point of absolute rest and balance from which all motion issues; synonymous with the Neutral Center.` },
+      { term: `Implosion`, lessons: `Lessons 2, 6, 13`, def: `Inward energy concentration via logarithmic centripetal spiraling; cools the medium and heightens syntropy.` },
+      { term: `Liberator`, lessons: `Lesson 7`, def: `A multi-chambered vibratory instrument built by Keely to trigger molecular subdivision via triune tones without combustion.` },
+      { term: `Nested Harmonic Shells`, lessons: `Lesson 4`, def: `Concentric vibratory enclosures tuned in octave intervals (2ⁿ × f₁) to contain and amplify scalar fields.` },
+      { term: `Neutral Center`, lessons: `Lessons 1, 3, 7, 9, 10`, def: `The scalar condition of balanced stillness at the core of every aggregate from which latent energy is sympathetically released.` },
+      { term: `Phase Conjugation`, lessons: `Lesson 5`, def: `A physical process of reflecting wave energy in reverse time, returning dissipated motion coherently toward its source.` },
+      { term: `Phase-Locked Aggregate`, lessons: `Lesson 14`, def: `A tuned mass or field enclosure where all components oscillate in harmonic unison to hold and amplify scalar output.` },
+      { term: `Refracted Rest`, lessons: `Lessons 10, 11`, def: `The transitional threshold at which poised scalar stillness bends into directional kinetic pressure.` },
+      { term: `Scalar Coherence`, lessons: `Lessons 3, 4`, def: `Condition in which opposing wave vectors balance in all directions, creating a stable, non-radiating standing field.` },
+      { term: `Scalar Potential`, lessons: `Lessons 8, 9, 10`, def: `Latent balanced energy present in equilibrium without vector direction until sympathetically disturbed.` },
+      { term: `Scalar Pressure`, lessons: `Lessons 10, 11`, def: `Stored vibratory tension released from scalar equilibrium through subtle phase displacement.` },
+      { term: `Standing Wave`, lessons: `Lessons 3, 4`, def: `A non-traveling vibratory pattern produced by phase-matched reflection to form scalar enclosures.` },
+      { term: `Sympathetic Disturbance`, lessons: `Lesson 10`, def: `A gentle harmonic phase-shift or dominant-third detuning that invites scalar rest into kinetic expression.` },
+      { term: `Sympathetic Oscillation`, lessons: `Lessons 7, 15`, def: `Transmission of vibration across distance through harmonic pitch agreement rather than mechanical contact.` }
+    ];
+
+    // ═══════════════════════════════════════════════════════════════════════════
+    // PART 1: SCROLLYTELLING ENGINE & SVG STATE MUTATIONS
+    // ═══════════════════════════════════════════════════════════════════════════
+    function buildGraphic() {
+      // Initial SVG structure is present in DOM; ensure clean starting class state.
+      renderGraphic(0);
+    }
+
+    function setLayerState(id, mode) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove('is-on', 'is-subtle');
+      if (mode === 'on') el.classList.add('is-on');
+      if (mode === 'subtle') el.classList.add('is-subtle');
+    }
+
+    function renderGraphic(i) {
+      const step = STEPS[i];
+      if (!step) return;
+
+      const stageEl = document.getElementById('vizStageLabel');
+      const badgeEl = document.getElementById('vizLessonsBadge');
+      const stateEl = document.getElementById('vizStateVal');
+      const lawEl = document.getElementById('vizLawVal');
+      const flowEl = document.getElementById('vizFlowVal');
+      const haloEl = document.getElementById('neutralHalo');
+
+      if (stageEl) stageEl.textContent = step.stageLabel;
+      if (badgeEl) badgeEl.textContent = step.lessonsBadge;
+      if (stateEl) stateEl.textContent = step.stateVal;
+      if (lawEl) lawEl.textContent = step.lawVal;
+      if (flowEl) flowEl.textContent = step.flowVal;
+
+      // Progressive multi-layer observatory evolution
+      if (i === 0) {
+        setLayerState('layer-triune', 'on');
+        setLayerState('layer-shells', 'off');
+        setLayerState('layer-implosion', 'off');
+        setLayerState('layer-neutral', 'subtle');
+        setLayerState('layer-fracture', 'off');
+        setLayerState('layer-cube', 'off');
+        if (haloEl) haloEl.setAttribute('r', '40');
+      } else if (i === 1) {
+        setLayerState('layer-triune', 'subtle');
+        setLayerState('layer-shells', 'on');
+        setLayerState('layer-implosion', 'off');
+        setLayerState('layer-neutral', 'subtle');
+        setLayerState('layer-fracture', 'off');
+        setLayerState('layer-cube', 'off');
+        if (haloEl) haloEl.setAttribute('r', '48');
+      } else if (i === 2) {
+        setLayerState('layer-triune', 'subtle');
+        setLayerState('layer-shells', 'subtle');
+        setLayerState('layer-implosion', 'on');
+        setLayerState('layer-neutral', 'subtle');
+        setLayerState('layer-fracture', 'off');
+        setLayerState('layer-cube', 'off');
+        if (haloEl) haloEl.setAttribute('r', '54');
+      } else if (i === 3) {
+        setLayerState('layer-triune', 'subtle');
+        setLayerState('layer-shells', 'subtle');
+        setLayerState('layer-implosion', 'subtle');
+        setLayerState('layer-neutral', 'on');
+        setLayerState('layer-fracture', 'off');
+        setLayerState('layer-cube', 'off');
+        if (haloEl) haloEl.setAttribute('r', '64');
+      } else if (i === 4) {
+        setLayerState('layer-triune', 'subtle');
+        setLayerState('layer-shells', 'subtle');
+        setLayerState('layer-implosion', 'off');
+        setLayerState('layer-neutral', 'on');
+        setLayerState('layer-fracture', 'on');
+        setLayerState('layer-cube', 'off');
+        if (haloEl) haloEl.setAttribute('r', '58');
+      } else {
+        setLayerState('layer-triune', 'subtle');
+        setLayerState('layer-shells', 'subtle');
+        setLayerState('layer-implosion', 'subtle');
+        setLayerState('layer-neutral', 'on');
+        setLayerState('layer-fracture', 'subtle');
+        setLayerState('layer-cube', 'on');
+        if (haloEl) haloEl.setAttribute('r', '52');
+      }
+    }
+
+    function initScrolly() {
+      const stepsEl = document.getElementById('steps');
+      if (!stepsEl) return;
+
+      STEPS.forEach((s, i) => {
+        const tagHtml = s.tags.map((t) => `<span class="badge">${t}</span>`).join('');
+        stepsEl.insertAdjacentHTML('beforeend',
+          `<div class="step" data-step="${i}">
+            <article class="step-card">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); flex-wrap:wrap;">
+                <span class="coord-label">Stage 0${i + 1} / 0${STEPS.length}</span>
+                <span class="badge badge-brass">${s.lessonsBadge}</span>
+              </div>
+              <h3>${s.title}</h3>
+              <p>${s.body}</p>
+              <div class="step-meta">${tagHtml}</div>
+            </article>
+          </div>`
+        );
+      });
+
+      buildGraphic();
+      renderGraphic(0);
+
+      const nodes = document.querySelectorAll('.scrolly .step');
+      function activate(i) {
+        nodes.forEach((n) => n.classList.remove('is-active'));
+        if (nodes[i]) nodes[i].classList.add('is-active');
+        renderGraphic(i);
+      }
+
+      if (nodes[0]) nodes[0].classList.add('is-active');
+
+      if (window.scrollama) {
+        const sc = scrollama();
+        sc.setup({ step: '.scrolly .step', offset: 0.55 }).onStepEnter(({ index }) => activate(index));
+        window.addEventListener('resize', sc.resize);
+      } else {
+        const io = new IntersectionObserver((es) => {
+          es.forEach((e) => {
+            if (e.isIntersecting) activate(+e.target.dataset.step);
+          });
+        }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
+        nodes.forEach((n) => io.observe(n));
+      }
+    }
+
+    // ═══════════════════════════════════════════════════════════════════════════
+    // PART 2: TRIUNE 3-6-9 SIMULATOR & WAVEFIELD CANVAS
+    // ═══════════════════════════════════════════════════════════════════════════
+    const simState = {
+      creative: 72,
+      transmissive: 70,
+      dominant: 76,
+      infrared: 18,
+      angle: 45,
+      phase: 0,
+      audioOn: false
+    };
+
+    let audioCtx = null;
+    let oscNodes = [];
+    let masterGain = null;
+    let simAnimId = null;
+
+    function getThemeColors() {
+      const styles = getComputedStyle(document.documentElement);
+      return {
+        bg: styles.getPropertyValue('--background').trim(),
+        outline: styles.getPropertyValue('--outline').trim(),
+        outlineVar: styles.getPropertyValue('--outline-variant').trim(),
+        primary: styles.getPropertyValue('--primary').trim(),
+        tertiary: styles.getPropertyValue('--tertiary').trim(),
+        mint: styles.getPropertyValue('--data-3').trim(),
+        coral: styles.getPropertyValue('--data-4').trim(),
+        text: styles.getPropertyValue('--on-surface').trim(),
+        muted: styles.getPropertyValue('--on-surface-variant').trim()
+      };
+    }
+
+    function computePhysics() {
+      const c = simState.creative;
+      const t = simState.transmissive;
+      const d = simState.dominant;
+      const ir = simState.infrared;
+      const ang = simState.angle;
+
+      const mean = (c + t + d) / 3;
+      const spread = (Math.abs(c - mean) + Math.abs(t - mean) + Math.abs(d - mean)) / 3;
+      const symmetry = Math.max(0, Math.min(1, 1 - spread / 55));
+
+      // Coherence rises when triune streams are strong & balanced and infrared noise is low
+      const minStream = Math.min(c, t, d);
+      const rawCoherence = (symmetry * 65 + (mean / 100) * 35) * (1 - (ir / 125)) * (minStream < 15 ? 0.45 : 1);
+      const coherence = Math.max(0, Math.min(100, Math.round(rawCoherence)));
+
+      // Gentle disturbance (sweet spot ~0.82-0.96 symmetry) yields clean activation; total 1.00 = locked still; <0.55 = collapsed
+      const disturbance = 1 - symmetry;
+      let outputKw = 0;
+      let mode = `Poised Scalar Equilibrium`;
+      let diag = ``;
+      let outputNote = `Neutral Rest`;
+
+      if (ang < 22) outputNote = `Linear Pressure`;
+      else if (ang < 68) outputNote = `Field Induction`;
+      else outputNote = `Torsional Vortex`;
+
+      if (ir > 65 || coherence < 35) {
+        mode = `Entropic Collapse (Thermal Agitation)`;
+        outputKw = 0.04;
+        diag = `Excess infrared vibration (${ir}%) or missing triune stream breaks harmonic phase-lock. Energy scatters thermally instead of coupling to the Neutral Center.`;
+      } else if (disturbance < 0.015 && mean > 45) {
+        mode = `Perfect Scalar Stillness (Latent)`;
+        outputKw = 0.00;
+        diag = `All three flows (3–6–9) sit in near-exact equilibrium. The Neutral Center holds high latent potential without outward radiation—ready for a gentle dominant nudge.`;
+      } else if (coherence >= 60 && disturbance >= 0.015 && disturbance <= 0.24) {
+        const gain = (coherence / 100) * (mean / 100) * (0.45 + Math.sin(disturbance * Math.PI * 2.2) * 1.45);
+        outputKw = Math.max(0.18, gain * 1.85);
+        mode = `Zero Point Activation · ${outputNote}`;
+        diag = `Balanced triune streams inside a cooled shell are sympathetically nudged off-center. Scalar pressure refracts at ${ang}° (${outputNote.toLowerCase()}) into sustained output without thermal collapse.`;
+      } else {
+        mode = `Unbalanced Partial Coupling`;
+        outputKw = Math.max(0.05, (coherence / 100) * 0.35);
+        diag = `Asymmetry between 3, 6, and 9 exceeds the subtle sympathetic nudge window. Rebalance the three streams or lower infrared noise to restore coherent amplification.`;
+      }
+
+      return { coherence, symmetry, ir, ang, outputKw, mode, diag, outputNote };
+    }
+
+    function updateSimReadouts() {
+      const p = computePhysics();
+
+      const elCreative = document.getElementById('valCreative');
+      const elTrans = document.getElementById('valTransmissive');
+      const elDom = document.getElementById('valDominant');
+      const elIr = document.getElementById('valInfrared');
+      const elAng = document.getElementById('valAngle');
+
+      if (elCreative) elCreative.textContent = String(simState.creative);
+      if (elTrans) elTrans.textContent = String(simState.transmissive);
+      if (elDom) elDom.textContent = String(simState.dominant);
+      if (elIr) elIr.textContent = `${simState.infrared}%`;
+      if (elAng) elAng.textContent = `${simState.angle}° · ${p.outputNote}`;
+
+      const mCoh = document.getElementById('metricCoherence');
+      const mCohN = document.getElementById('metricCoherenceNote');
+      const mSym = document.getElementById('metricSymmetry');
+      const mSymN = document.getElementById('metricSymmetryNote');
+      const mTh = document.getElementById('metricThermal');
+      const mThN = document.getElementById('metricThermalNote');
+      const mOut = document.getElementById('metricOutput');
+      const mOutN = document.getElementById('metricOutputNote');
+      const badge = document.getElementById('simModeBadge');
+      const diag = document.getElementById('simDiagnosisText');
+
+      if (mCoh) mCoh.textContent = `${p.coherence}%`;
+      if (mCohN) mCohN.textContent = p.coherence >= 65 ? `Phase-locked shell` : (p.coherence >= 40 ? `Partial shell` : `Decoherent`);
+      if (mSym) mSym.textContent = p.symmetry.toFixed(2);
+      if (mSymN) mSymN.textContent = p.symmetry > 0.985 ? `Locked stillness` : (p.symmetry >= 0.76 ? `Sympathetic nudge` : `Over-skewed`);
+      if (mTh) mTh.textContent = `${p.ir}%`;
+      if (mThN) mThN.textContent = p.ir <= 30 ? `Cooled (Syntropic)` : (p.ir <= 60 ? `Moderate noise` : `Entropic heat`);
+      if (mOut) mOut.textContent = `${p.outputKw.toFixed(2)} kW`;
+      if (mOutN) mOutN.textContent = p.outputNote;
+      if (badge) badge.textContent = `Mode: ${p.mode}`;
+      if (diag) diag.textContent = p.diag;
+
+      if (simState.audioOn && oscNodes.length === 3 && audioCtx) {
+        const base = 110 + (simState.creative * 0.65);
+        oscNodes[0].frequency.setTargetAtTime(base, audioCtx.currentTime, 0.06);
+        oscNodes[1].frequency.setTargetAtTime(base * (1.95 + simState.transmissive / 1800), audioCtx.currentTime, 0.06);
+        oscNodes[2].frequency.setTargetAtTime(base * (2.92 + simState.dominant / 1000), audioCtx.currentTime, 0.06);
+      }
+    }
+
+    function updateSimFromControl() {
+      const sC = document.getElementById('sliderCreative');
+      const sT = document.getElementById('sliderTransmissive');
+      const sD = document.getElementById('sliderDominant');
+      const sI = document.getElementById('sliderInfrared');
+      const sA = document.getElementById('sliderAngle');
+
+      if (sC) simState.creative = Number(sC.value);
+      if (sT) simState.transmissive = Number(sT.value);
+      if (sD) simState.dominant = Number(sD.value);
+      if (sI) simState.infrared = Number(sI.value);
+      if (sA) simState.angle = Number(sA.value);
+
+      document.querySelectorAll('.preset-row .btn').forEach((b) => b.classList.remove('is-selected'));
+      updateSimReadouts();
+    }
+
+    function applySimPreset(preset, btn) {
+      const map = {
+        equilibrium: { c: 75, t: 75, d: 75, ir: 14, ang: 0 },
+        activation: { c: 74, t: 70, d: 82, ir: 16, ang: 45 },
+        vortex: { c: 82, t: 78, d: 88, ir: 8, ang: 90 },
+        overload: { c: 92, t: 35, d: 64, ir: 84, ang: 20 }
+      };
+      const cfg = map[preset];
+      if (!cfg) return;
+
+      simState.creative = cfg.c;
+      simState.transmissive = cfg.t;
+      simState.dominant = cfg.d;
+      simState.infrared = cfg.ir;
+      simState.angle = cfg.ang;
+
+      const sC = document.getElementById('sliderCreative');
+      const sT = document.getElementById('sliderTransmissive');
+      const sD = document.getElementById('sliderDominant');
+      const sI = document.getElementById('sliderInfrared');
+      const sA = document.getElementById('sliderAngle');
+
+      if (sC) sC.value = cfg.c;
+      if (sT) sT.value = cfg.t;
+      if (sD) sD.value = cfg.d;
+      if (sI) sI.value = cfg.ir;
+      if (sA) sA.value = cfg.ang;
+
+      document.querySelectorAll('.preset-row .btn').forEach((b) => b.classList.remove('is-selected'));
+      if (btn) btn.classList.add('is-selected');
+      updateSimReadouts();
+    }
+
+    function toggleAudioTriad() {
+      const btn = document.getElementById('audioToggleBtn');
+      if (!simState.audioOn) {
+        const AudioCtor = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtor) {
+          if (btn) btn.textContent = `Audio Unavailable`;
+          return;
+        }
+        if (!audioCtx) audioCtx = new AudioCtor();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = 0.045;
+        masterGain.connect(audioCtx.destination);
+
+        const base = 110 + (simState.creative * 0.65);
+        const ratios = [1, 2, 3]; // 3:6:9 harmonic octave/fifth relationships
+        oscNodes = ratios.map((r) => {
+          const osc = audioCtx.createOscillator();
+          osc.type = 'sine';
+          osc.frequency.value = base * r;
+          osc.connect(masterGain);
+          osc.start();
+          return osc;
+        });
+        simState.audioOn = true;
+        if (btn) {
+          btn.textContent = `Mute 3:6:9 Triad`;
+          btn.classList.add('btn-primary');
+        }
+        updateSimReadouts();
+      } else {
+        oscNodes.forEach((o) => {
+          try { o.stop(); o.disconnect(); } catch (err) { /* noop */ }
+        });
+        oscNodes = [];
+        simState.audioOn = false;
+        if (btn) {
+          btn.textContent = `Audition 3:6:9 Triad`;
+          btn.classList.remove('btn-primary');
+        }
+      }
+    }
+
+    function initCanvasLoop() {
+      const canvas = document.getElementById('waveCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const palette = getThemeColors();
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function resizeCanvas() {
+        const rect = canvas.getBoundingClientRect();
+        const w = Math.max(320, Math.floor(rect.width));
+        const h = Math.max(300, Math.floor(rect.height));
+        if (canvas.width !== w || canvas.height !== h) {
+          canvas.width = w;
+          canvas.height = h;
+        }
+      }
+
+      function drawFrame() {
+        resizeCanvas();
+        const w = canvas.width;
+        const h = canvas.height;
+        const p = computePhysics();
+
+        ctx.clearRect(0, 0, w, h);
+
+        // Background grid lines
+        ctx.strokeStyle = palette.outlineVar;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(0, h / 2);
+        ctx.lineTo(w, h / 2);
+        ctx.moveTo(w * 0.28, 0);
+        ctx.lineTo(w * 0.28, h);
+        ctx.stroke();
+
+        // Left region: Neutral Center & Octave Shells / Implosive Spiral
+        const cx = w * 0.28;
+        const cy = h * 0.5;
+        const maxR = Math.min(w * 0.22, h * 0.4);
+        const jitterAmp = (simState.infrared / 100) * 10;
+
+        // Draw 3 octave shells
+        [1.0, 0.72, 0.46].forEach((scale, idx) => {
+          ctx.beginPath();
+          const baseR = maxR * scale;
+          const steps = 72;
+          for (let s = 0; s <= steps; s++) {
+            const a = (s / steps) * Math.PI * 2;
+            const harmonicMod = Math.sin(a * (idx === 0 ? 9 : idx === 1 ? 6 : 3) + simState.phase) * (2.5 + p.outputKw * 4);
+            const noise = Math.sin(a * 17 + simState.phase * 3.1) * jitterAmp;
+            const r = baseR + harmonicMod + noise;
+            const x = cx + Math.cos(a) * r;
+            const y = cy + Math.sin(a) * r;
+            if (s === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.closePath();
+          ctx.strokeStyle = idx === 2 ? palette.primary : (idx === 1 ? palette.tertiary : palette.mint);
+          ctx.lineWidth = idx === 2 ? 2 : 1.3;
+          ctx.stroke();
+        });
+
+        // Draw Incident Angle Spiral / Refraction Ray
+        const angRad = (simState.angle * Math.PI) / 180;
+        ctx.beginPath();
+        const turns = 0.5 + (simState.angle / 90) * 2.2;
+        for (let k = 0; k <= 60; k++) {
+          const frac = k / 60;
+          const r = maxR * 0.14 + frac * maxR * 0.78;
+          const theta = -angRad + frac * turns * Math.PI * 2 - simState.phase * 0.6;
+          const x = cx + Math.cos(theta) * r;
+          const y = cy + Math.sin(theta) * r;
+          if (k === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = simState.infrared > 65 ? palette.coral : palette.primary;
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+
+        // Central Fulcrum dot
+        ctx.beginPath();
+        ctx.arc(cx, cy, 7 + p.outputKw * 3, 0, Math.PI * 2);
+        ctx.fillStyle = palette.bg;
+        ctx.fill();
+        ctx.lineWidth = 2.2;
+        ctx.strokeStyle = palette.primary;
+        ctx.stroke();
+
+        // Right region: Triune 3-6-9 Superposition & Refracted Output Waveform
+        const startX = w * 0.52;
+        const endX = w - 24;
+        const span = Math.max(120, endX - startX);
+
+        // Plot individual 3 (mint), 6 (sky), 9 (brass) subtle streams and composite output wave
+        const waves = [
+          { mult: 3, amp: (simState.creative / 100) * 22, color: palette.mint, alpha: 0.45 },
+          { mult: 6, amp: (simState.transmissive / 100) * 18, color: palette.tertiary, alpha: 0.45 },
+          { mult: 9, amp: (simState.dominant / 100) * 16, color: palette.primary, alpha: 0.5 }
+        ];
+
+        waves.forEach((wv) => {
+          ctx.beginPath();
+          for (let px = 0; px <= span; px += 3) {
+            const u = px / span;
+            const y = cy + Math.sin(u * Math.PI * wv.mult - simState.phase * (wv.mult / 3)) * wv.amp;
+            if (px === 0) ctx.moveTo(startX + px, y);
+            else ctx.lineTo(startX + px, y);
+          }
+          ctx.strokeStyle = wv.color;
+          ctx.globalAlpha = wv.alpha;
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+        });
+
+        // Composite Scalar-to-Kinetic Waveform
+        ctx.globalAlpha = 1;
+        ctx.beginPath();
+        for (let px = 0; px <= span; px += 2) {
+          const u = px / span;
+          const env = Math.sin(u * Math.PI);
+          const s3 = Math.sin(u * Math.PI * 3 - simState.phase) * (simState.creative / 100);
+          const s6 = Math.sin(u * Math.PI * 6 - simState.phase * 2) * (simState.transmissive / 100);
+          const s9 = Math.sin(u * Math.PI * 9 - simState.phase * 3) * (simState.dominant / 100);
+          const thermal = Math.sin(u * 43 + simState.phase * 5) * (simState.infrared / 100) * 0.45;
+          const composite = (s3 * 0.42 + s6 * 0.32 + s9 * 0.26 + thermal) * env * (26 + p.outputKw * 24);
+          const y = cy + composite;
+          if (px === 0) ctx.moveTo(startX + px, y);
+          else ctx.lineTo(startX + px, y);
+        }
+        ctx.strokeStyle = simState.infrared > 65 ? palette.coral : palette.primary;
+        ctx.lineWidth = 2.4;
+        ctx.stroke();
+
+        // Axis labels inside canvas
+        ctx.fillStyle = palette.muted;
+        ctx.font = `500 11px "JetBrains Mono", monospace`;
+        ctx.fillText(`NEUTRAL CENTER & SHELLS`, 18, 24);
+        ctx.fillText(`TRIUNE COMPOSITE WAVE`, startX, 24);
+
+        if (!reducedMotion) {
+          simState.phase += 0.028;
+          simAnimId = requestAnimationFrame(drawFrame);
+        }
+      }
+
+      if (simAnimId) cancelAnimationFrame(simAnimId);
+      drawFrame();
+      window.addEventListener('resize', () => {
+        if (reducedMotion) drawFrame();
+      });
+    }
+
+    // ═══════════════════════════════════════════════════════════════════════════
+    // PART 4 & 5: CURRICULUM ATLAS, LAWS & GLOSSARY RENDERERS
+    // ═══════════════════════════════════════════════════════════════════════════
+    let activePart = 'all';
+    let searchTerm = '';
+    let selectedLessonId = 1;
+
+    function selectLesson(id) {
+      selectedLessonId = id;
+      const lesson = LESSONS.find((l) => l.id === id);
+      if (!lesson) return;
+
+      const partNames = {
+        1: `Part I · Foundations`,
+        2: `Part II · Harmonic Structuring`,
+        3: `Part III · Ether Access`,
+        4: `Part IV · Activation`,
+        5: `Part V · Conversion`
+      };
+
+      const elPart = document.getElementById('detailPartLabel');
+      const elLaw = document.getElementById('detailLawBadge');
+      const elTitle = document.getElementById('detailTitle');
+      const elQuote = document.getElementById('detailQuote');
+      const elSummary = document.getElementById('detailSummary');
+      const elPoints = document.getElementById('detailPoints');
+
+      if (elPart) elPart.textContent = `${partNames[lesson.part]} · Lesson ${lesson.id} · p.${lesson.page}`;
+      if (elLaw) elLaw.textContent = lesson.law;
+      if (elTitle) elTitle.textContent = lesson.title;
+      if (elQuote) elQuote.textContent = lesson.quote;
+      if (elSummary) elSummary.textContent = lesson.summary;
+      if (elPoints) {
+        elPoints.innerHTML = lesson.points.map((pt) => `<li>${pt}</li>`).join('');
+      }
+
+      document.querySelectorAll('.lesson-card').forEach((card) => {
+        card.classList.toggle('is-selected', Number(card.dataset.lessonId) === id);
+      });
+    }
+
+    function renderLessons() {
+      const grid = document.getElementById('lessonGrid');
+      if (!grid) return;
+
+      const q = searchTerm.trim().toLowerCase();
+      const filtered = LESSONS.filter((l) => {
+        const matchesPart = activePart === 'all' || String(l.part) === activePart;
+        if (!matchesPart) return false;
+        if (!q) return true;
+        const blob = `${l.title} ${l.law} ${l.summary} ${l.points.join(' ')}`.toLowerCase();
+        return blob.includes(q);
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-state">
+            <span class="coord-label">No Matching Lessons</span>
+            <p style="color:var(--on-surface-variant);">No lessons match “${searchTerm}” within this part filter.</p>
+            <button type="button" class="btn" onclick="resetLessonFilters()">Show All 18 Lessons</button>
+          </div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((l) => {
+        const isSel = l.id === selectedLessonId ? ' is-selected' : '';
+        return `
+          <button type="button" class="lesson-card${isSel}" data-lesson-id="${l.id}" onclick="selectLesson(${l.id})">
+            <div class="lesson-card-top">
+              <span class="coord-label">Lesson ${String(l.id).padStart(2, '0')} · p.${l.page}</span>
+              <span class="badge">Part ${l.part}</span>
+            </div>
+            <h3>${l.title}</h3>
+            <p>${l.summary}</p>
+          </button>`;
+      }).join('');
+    }
+
+    function filterPart(part, btn) {
+      activePart = part;
+      document.querySelectorAll('.filter-pills .btn').forEach((b) => b.classList.remove('is-selected'));
+      if (btn) btn.classList.add('is-selected');
+      renderLessons();
+    }
+
+    function filterLessonSearch(val) {
+      searchTerm = val || '';
+      renderLessons();
+    }
+
+    function resetLessonFilters() {
+      activePart = 'all';
+      searchTerm = '';
+      const input = document.getElementById('lessonSearch');
+      if (input) input.value = '';
+      document.querySelectorAll('.filter-pills .btn').forEach((b) => {
+        b.classList.toggle('is-selected', b.dataset.part === 'all');
+      });
+      renderLessons();
+    }
+
+    function renderLaws() {
+      const grid = document.getElementById('lawsGrid');
+      if (!grid) return;
+      grid.innerHTML = KEELY_LAWS.map((law) => `
+        <article class="law-card">
+          <span class="coord-label">${law.code}</span>
+          <h4>${law.name}</h4>
+          <p>${law.desc}</p>
+        </article>`).join('');
+    }
+
+    function renderGlossary(query) {
+      const grid = document.getElementById('glossaryGrid');
+      if (!grid) return;
+      const q = (query || '').trim().toLowerCase();
+      const items = GLOSSARY.filter((g) => {
+        if (!q) return true;
+        return `${g.term} ${g.lessons} ${g.def}`.toLowerCase().includes(q);
+      });
+
+      if (items.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-state">
+            <span class="coord-label">No Matching Terms</span>
+            <p style="color:var(--on-surface-variant);">Try searching for “Neutral Center”, “Implosion”, or “Lesson 10”.</p>
+            <button type="button" class="btn" onclick="resetGlossarySearch()">Clear Search</button>
+          </div>`;
+        return;
+      }
+
+      grid.innerHTML = items.map((g) => `
+        <div class="glossary-item">
+          <dt>${g.term}</dt>
+          <span class="muted-label">${g.lessons}</span>
+          <dd>${g.def}</dd>
+        </div>`).join('');
+    }
+
+    function filterGlossary(val) {
+      renderGlossary(val);
+    }
+
+    function resetGlossarySearch() {
+      const input = document.getElementById('glossarySearch');
+      if (input) input.value = '';
+      renderGlossary('');
+    }
+
+    // Boot sequence
+    document.addEventListener('DOMContentLoaded', () => {
+      initScrolly();
+      updateSimReadouts();
+      initCanvasLoop();
+      renderLessons();
+      selectLesson(1);
+      renderLaws();
+      renderGlossary('');
+    });
+  </script>
+</body>
+</html>
